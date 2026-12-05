@@ -46,7 +46,7 @@ nav button span{transition:transform .2s}nav button.on span{transform:translateY
 .stage[data-t=e] #tod{background:linear-gradient(rgba(255,140,60,.3),rgba(255,90,60,.1))}.stage[data-t=n] #tod{background:rgba(10,15,55,.45)}
 .stage[data-t=e][data-s=street]{background:#f6a96b}.stage[data-t=n][data-s=street]{background:#1c2951}.stage[data-t=e][data-s=room]{background:#7a5a98}.stage[data-t=n][data-s=room]{background:#2e2552}
 #tod b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}
-.tabs{flex-wrap:wrap}.tabs button{flex:1 1 40%}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 40%}.t3 button{flex:1 1 28%;font-size:13px;padding:8px 2px}
 .tabs{display:flex;gap:8px;margin:6px 0 12px}.tabs button{flex:1;font:inherit;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:8px;cursor:pointer}.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .pet.hit{transform:scale(.88) rotate(-4deg)}
 .float{position:absolute;color:#fff;font-weight:700;font-size:22px;text-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;animation:up .8s forwards}
@@ -81,7 +81,7 @@ const P=[['🐟','Рыбка',20,.2],['🐹','Хомяк',100,1],['🐱','Кот
 const B=[['🍪','Печенье','inc',2,30,150,'доход ×2 на 30 с'],['🥞','Блинчики','tap',3,30,300,'тап ×3 на 30 с'],['🍰','Торт','both',2,60,1500,'доход и тап ×2 на 60 с'],['🍖','Пир','inc',5,20,6000,'доход ×5 на 20 с']];
 const L=[['room','🛋️','Комната'],['bath','🛁','Ванна'],['street','🌳','Улица'],['kitchen','🍳','Кухня'],['shop','🛍️','Магазин'],['rew','🎁','Награды']];
 const D={room:['🖼️','🪴','🕰️'],bath:['🫧','🧼','🫧'],street:['☀️','🌳','🦋'],kitchen:['🥕','🍳','🥖'],shop:['🎀','🛍️','⭐']};
-let S={c:0,lvl:0,bed:0,auto:0,tab:'pets',n:{},clean:100,food:100,hat:-1,hats:{},snd:true,st:{taps:0,earn:0,soaps:0},dr:{d:'',s:0},ac:{},pp:{},fur:{},bo:{},walk:0,t:Date.now()},loc='room';
+let S={c:0,lvl:0,bed:0,auto:0,tab:'pets',n:{},clean:100,food:100,hat:-1,hats:{},snd:true,st:{taps:0,earn:0,soaps:0},dr:{d:'',s:0},ac:{},pp:{},fur:{},rtab:'q',refs:0,rc:0,bo:{},walk:0,t:Date.now()},loc='room';
 try{const r=localStorage.getItem('fluffy');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const $=i=>document.getElementById(i),now=()=>Date.now();
 function f(n){if(n<1e3)return n%1?n.toFixed(1):''+Math.floor(n);const u=['K','M','B','T'];let i=-1;while(n>=1e3&&i<3){n/=1e3;i++}return n.toFixed(n<10?2:1)+u[i]}
@@ -174,6 +174,20 @@ addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;let dx=e.c
  S.pp[dg.k]=[dg.o[0]+dx,dg.o[1]+dy];dg.t.style.translate=S.pp[dg.k][0]+'px '+S.pp[dg.k][1]+'px'});
 addEventListener('pointerup',e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;d.t.classList.remove('drag');if(!d.mv)tap(e)});
 addEventListener('pointercancel',()=>{if(dg){dg.t.classList.remove('drag');dg=null}});
+const API='https://bbrtmbyvewzqgtbrpyly.supabase.co/functions/v1/game';
+const TG=()=>{const t=window.Telegram&&Telegram.WebApp;return t&&t.initData?t:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOP=null,synced=false;
+async function api(a,b){const t=TG();if(!t)return null;try{const c=new AbortController(),h=setTimeout(()=>c.abort(),8000);const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:a,initData:t.initData},b||{})),signal:c.signal});clearTimeout(h);return r.ok?await r.json():null}catch(e){return null}}
+async function syncLoad(){const t=TG();if(!t)return;const r=await api('load',{start:(t.initDataUnsafe&&t.initDataUnsafe.start_param)||''});if(!r)return;
+ if(r.save&&r.save.st&&(+r.save.st.earn||0)>S.st.earn){Object.assign(S,r.save);last=now();const m=S.pp&&S.pp.m;if(m)$('pet').style.translate=m[0]+'px '+m[1]+'px'}
+ S.refs=r.refs||0;if(r.bonus){S.c+=500;S.st.earn+=500;toast('Бонус за приглашение: 🪙 500')}
+ synced=true;paint();syncSave()}
+async function syncSave(){if(!synced)return;const r=await api('save',{save:S});if(r&&typeof r.refs==='number'&&r.refs!==S.refs){S.refs=r.refs;paint()}}
+async function loadTop(){TOP=null;paint();const r=await api('top');TOP=r||{err:1};paint()}
+function topHtml(){if(!TG())return '<p>Рейтинг доступен, когда игра открыта в Telegram.</p>';if(!TOP)return '<p>Загрузка…</p>';if(TOP.err)return '<p>Не удалось загрузить рейтинг. Попробуй позже.</p>';return '<p>Топ-10 по заработанным монетам</p>'+TOP.rows.map((r,i)=>row(['🥇','🥈','🥉'][i]||'#'+(i+1),esc(r.name),'🪙 '+f(r.earned),'','',0)).join('')+(TOP.me?'<p>Твоё место: '+TOP.me+'</p>':'')}
+function frHtml(){const n=S.refs||0,u=n-(S.rc||0);return '<p>За каждого друга, который зайдёт по твоей ссылке, ты получишь монеты.</p>'+row('👥','Позвать друга','за каждого друга 🪙 1000','Позвать','invite()',false)+row('🤝','Приглашено друзей',n+(u>0?' · награда ждёт':''),u>0?'Забрать':'',u>0?'claimRefs()':'',0)}
+function claimRefs(){const u=(S.refs||0)-(S.rc||0);if(u<=0)return;S.rc=S.refs;const r=u*1000;S.c+=r;S.st.earn+=r;ding();toast('Друзья: 🪙 '+f(r));paint();syncSave()}
 function buyPet(i){const c=pc(i);if(S.c>=c){S.c-=c;S.n[i]=(S.n[i]||0)+1;ding();pop();paint()}}
 function upTap(){const c=uc();if(S.c>=c){S.c-=c;S.lvl++;paint()}}
 function boost(i){const b=B[i];if(S.c<b[5])return;S.c-=b[5];const k=b[2],e=now()+b[4]*1000;
@@ -191,12 +205,13 @@ function paint(){
   else if(S.tab==='up')U.forEach((u,i)=>h+=row(u[1],u[2],u[3](S[u[0]]),'🪙 '+f(ucost(u)),`buyUp(${i})`,S.c<ucost(u)));
   else if(S.tab==='fur')FU.forEach((q,i)=>{h+=S.fur[i]?row(fv(i),q[0],'куплено · +5% к доходу','','',0):row(fv(i),q[0],'+5% к доходу, появится в комнате','🪙 '+f(q[1]),`buyFur(${i})`,S.c<q[1])});
   else HT.forEach((q,i)=>{const o=S.hats[i];h+=row(hv(q[2]),q[0],o?(S.hat===i?'надета':'куплено'):'носят все питомцы',o?(S.hat===i?'Снять':'Надеть'):'🪙 '+f(q[1]),`hat(${i})`,!o&&S.c<q[1])})}
- if(loc==='rew'){h=`<h2>Награды</h2><p>Заходи каждый день и выполняй задания.</p>`;
+ if(loc==='rew'){h=`<h2>Награды</h2><div class="tabs t3">${[['q','🏆 Задания'],['top','📊 Рейтинг'],['fr','👥 Друзья']].map(t=>`<button class="${S.rtab===t[0]?'on':''}" onclick="S.rtab='${t[0]}';paint();${t[0]==='top'?'loadTop()':''}">${t[1]}</button>`).join('')}</div>`;
+  if(S.rtab==='top')h+=topHtml();else if(S.rtab==='fr')h+=frHtml();else{
   h+=row('🎁','Ежедневный подарок',canDaily()?'День '+dayNo()+' из 7 ждёт тебя':'приходи завтра · серия '+S.dr.s,canDaily()?'Забрать':'✓','openDaily()',!canDaily());
-  h+=row('👥','Позвать друга','отправь ссылку в Telegram','Позвать','invite()',false);
+  
   h+=`<p style='margin:10px 0 6px'><b>Задания</b></p>`;
   ACH.forEach((a,i)=>{const v=stat(a[0]),d=S.ac[i];h+=row('🏆',ACT[a[0]](a[1]),f(Math.min(v,a[1]))+' / '+f(a[1])+' · 🪙 '+f(a[2]),d?'✓':'Забрать',`claim(${i})`,d||v<a[1])});
-  h+=`<p style='margin:10px 0 6px'><b>Рекорды</b></p>`+row('📈','Всего заработано','🪙 '+f(S.st.earn),'','',0)+row('👆','Всего тапов',f(S.st.taps),'','',0)}
+  h+=`<p style='margin:10px 0 6px'><b>Рекорды</b></p>`+row('📈','Всего заработано','🪙 '+f(S.st.earn),'','',0)+row('👆','Всего тапов',f(S.st.taps),'','',0)}}
  if(loc==='bath'){h=`<h2>Ванна</h2><p>Чистота выше 50% даёт +25% к доходу. Она медленно падает. Тап по питомцу тоже чуть-чуть моет.</p><div class="bar"><i style="width:${Math.round(S.clean/5)*5}%"></i></div>`+row('🫧','Помыть питомца','+15% чистоты','Мыть','wash()',S.clean>=100);
   SO.forEach((s,i)=>{const l=Math.max(0,Math.ceil(((S.bo.soap||0)-now())/1000));h+=row(sp(s[1]),s[0],`доход ×${s[2]} на ${s[3]} с`+(l&&S.bo.sm===s[2]?` · ещё ${l} с`:''),'🪙 '+f(s[4]),`buySoap(${i})`,S.c<s[4])})}
  if(loc==='street'){const w=Math.max(0,Math.ceil((S.walk-now())/1000));h=`<h2>Улица</h2><p>Питомцы гуляют и находят монеты. Награда растёт вместе с доходом.</p>`+row('🦮','Прогулка',w?'вернутся через '+w+' с':'готовы идти','Гулять','go()',w>0)}
@@ -219,6 +234,6 @@ function save(){S.t=now();try{localStorage.setItem('fluffy',JSON.stringify(S))}c
 setInterval(save,4000);
 
 try{window.Telegram&&Telegram.WebApp&&(Telegram.WebApp.ready(),Telegram.WebApp.expand())}catch(e){}
-$('snd').textContent=S.snd?'🔊':'🔇';paint();if(canDaily())setTimeout(openDaily,700);setTimeout(drop,8000);{const m=S.pp.m;if(m)$('pet').style.translate=m[0]+'px '+m[1]+'px'}
+$('snd').textContent=S.snd?'🔊':'🔇';paint();if(canDaily())setTimeout(openDaily,700);setTimeout(drop,8000);{const m=S.pp.m;if(m)$('pet').style.translate=m[0]+'px '+m[1]+'px'}syncLoad();setInterval(syncSave,20000);
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
 </script></body></html>
