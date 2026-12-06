@@ -140,6 +140,7 @@ button.buy:disabled{background:var(--line);color:var(--mut);box-shadow:0 3px 0 r
 .toast{background:linear-gradient(#41357a,#2c2358);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:18px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .chip{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}.float{font-size:26px;color:#ffe27a;-webkit-text-stroke:1px rgba(0,0,0,.4)}
 .card{background:linear-gradient(var(--panel),var(--card));border:2px solid var(--line)}.panel h2,#pscr h2{color:var(--ink)}
+#panel,#pscr{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}html,body{overscroll-behavior:none}
 </style></head>
 <body>
 <div class="hud"><div class="coins">🪙 <span id="c">0</span></div><div class="hb"><button id="gift" onclick="openDaily()">🎁</button><button id="phn" onclick="openPhone()">📱</button></div><div class="rate"><div>+<span id="ips">0</span><span id="u1">/сек</span></div><div>+<span id="tpw">1</span><span id="u2"> за тап</span></div></div></div>
@@ -287,6 +288,7 @@ $('loc').addEventListener('pointerdown',e=>{if(e.target.closest('.arr'))return;s
 addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy<-25)setSheet(true);else if(dy>25)setSheet(false);else if(Math.abs(dx)<10&&Math.abs(dy)<10)setSheet(!sheet)});
 $('panel').addEventListener('touchstart',e=>{ty=$('panel').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 $('panel').addEventListener('touchend',e=>{if(ty!=null&&e.changedTouches[0].clientY-ty>70)setSheet(false);ty=null},{passive:true});
+let tch=0;['touchstart','touchmove','touchend','scroll'].forEach(n=>{$('panel').addEventListener(n,()=>tch=Date.now(),{passive:true});$('pscr').addEventListener(n,()=>tch=Date.now(),{passive:true})});
 function buyPet(i){const c=pc(i);if(S.c>=c){S.c-=c;S.n[i]=(S.n[i]||0)+1;ding();pop();paint()}}
 function upTap(){const c=uc();if(S.c>=c){S.c-=c;S.lvl++;paint()}}
 function boost(i){const b=B[i];if(S.c<b[5])return;S.c-=b[5];const k=b[2],e=now()+b[4]*1000;
@@ -294,7 +296,7 @@ function boost(i){const b=B[i];if(S.c<b[5])return;S.c-=b[5];const k=b[2],e=now()
 function wash(){S.clean=Math.min(100,S.clean+15);toast('Чистый питомец приносит +25% дохода');paint()}
 function go(){if(now()<S.walk)return;const r=Math.max(30,ips()*45)*(.6+Math.random()*.9);S.c+=r;S.walk=now()+25000;toast('Прогулка принесла 🪙 '+f(r));paint()}
 function row(e,t,s,cost,fn,dis){return `<div class="row"><div class="e">${e}</div><div class="t"><b>${t}</b><small>${s}</small></div>${cost?`<button class="buy" ${dis?'disabled':''} onclick="${fn}">${cost}</button>`:''}</div>`}
-function paint(){
+function paint(soft){
  const real=loc;if(ph)loc=ph;const p=ph?$('pscr'):$('panel');let h='';
  if(loc==='room'){h=`<h2>Комната</h2><p>Тапай питомца. Новых друзей и улучшения ищи в магазине.</p>`;
   P.forEach((q,i)=>{if(S.n[i])h+=row(pv(i),q[1]+' ×'+S.n[i],'+'+f(q[3]*S.n[i])+'/сек','',''  ,0)});
@@ -320,7 +322,7 @@ function paint(){
  if(loc==='street'){const w=Math.max(0,Math.ceil((S.walk-now())/1000));h=`<h2>Улица</h2><p>Питомцы гуляют и находят монеты. Награда растёт вместе с доходом.</p>`+row('🦮','Прогулка',w?'вернутся через '+w+' с':'готовы идти','Гулять','go()',w>0)}
  if(loc==='kitchen'){h=`<h2>Кухня</h2><p>Покорми питомцев, и они поработают в усиленном режиме. Сытость выше 50% даёт полный доход.</p><div class="bar"><i style="width:${Math.round(S.food/5)*5}%"></i></div>`+row('🥣','Миска корма','+40 сытости','🪙 '+f(fc()),'feed()',S.c<fc()||S.food>=100);B.forEach((b,i)=>{const l=Math.max(0,Math.ceil(((S.bo[b[2]]||0)-now())/1000));h+=row(b[0],b[1],b[6]+(l?' · ещё '+l+' с':''),'🪙 '+f(b[5]),`boost(${i})`,S.c<b[5])})}
  loc=real;if(ph){$('pht').textContent=T({home:'Телефон',shop:'Магазин',rew:'Награды',set:'Настройки'}[ph]);$('phb').style.visibility=ph==='home'?'hidden':'visible';$('pscr').classList.toggle('inapp',ph!=='home');$('ptm').textContent=new Date().toTimeString().slice(0,5)}
- const hh=T(h);if(p._h!==hh&&!pdn){const sc=p.scrollTop;p.innerHTML=hh;p._h=hh;p.scrollTop=sc}
+ const hh=T(h);if(p._h!==hh&&!pdn&&!(soft&&Date.now()-tch<800)){const sc=p.scrollTop;p.innerHTML=hh;p._h=hh;p.scrollTop=sc}
  $('stage').dataset.s=loc;{const T=tod(),k=loc+T+(loc==='room'?Object.keys(S.fur).join():'');if($('deco').dataset.l!==k){$('deco').dataset.l=k;let s=SC[loc];if(loc==='street'&&T==='n')s=s.replace('fill="#ffd93d"','fill="#f4f1de"');if(loc==='room'){if(T!=='d')s=s.replace('fill="#9fd8ff"',T==='n'?'fill="#16204a"':'fill="#f6a96b"');s=s.replace('</svg>',Object.keys(S.fur).map(i=>FU[i][2]).join('')+'</svg>')}$('deco').innerHTML=s;$('tod').innerHTML=T==='n'&&loc==='street'?A(14).map(i=>`<b style='left:${(i*53)%92+3}%;top:${(i*29)%35+3}%'></b>`).join(''):'';amb()}$('stage').dataset.t=loc==='street'||loc==='room'?T:'d'}
  const tp=topPet(),own=P.map((_,i)=>i).filter(i=>S.n[i]&&i!==tp),ky=tp+'|'+own+'|'+S.hat+'|'+md()+(S.clean<50);
  if($('pet').dataset.k!==ky){$('pet').dataset.k=ky;$('pet').classList.toggle('aura',tp>=5);$('psv').innerHTML=pv(tp);$('herd').innerHTML=own.slice(-3).map(i=>`<div class='hp' data-i='${i}' style='translate:${(S.pp[i]||[0,0]).map(v=>v+'px').join(' ')}'>${pv(i)}</div>`).join('')}
@@ -333,7 +335,7 @@ function tick(){const t=now();let dt=(t-last)/1000;last=t;if(dt<=0)return;
  else{const g=(ips()+S.auto*tpw())*dt;S.c+=g;S.st.earn+=g}
  S.clean=Math.max(0,S.clean-.3*dt);S.food=Math.max(0,S.food-.12*dt);hud()}
 setInterval(tick,100);
-setInterval(paint,1000);
+setInterval(()=>paint(1),1000);
 function save(){S.t=now();try{localStorage.setItem('fluffy',JSON.stringify(S))}catch(e){}}
 setInterval(save,4000);
 
