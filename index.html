@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Пушистый дом</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,61 @@ nav button span{transition:transform .2s}nav button.on span{transform:translateY
 .stage[data-t=e][data-s=street]{background:#f6a96b}.stage[data-t=n][data-s=street]{background:#1c2951}.stage[data-t=e][data-s=room]{background:#7a5a98}.stage[data-t=n][data-s=room]{background:#2e2552}
 #tod b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}
 .tabs{flex-wrap:wrap}.tabs button{flex:1 1 40%}.t3 button{flex:1 1 28%;font-size:13px;padding:8px 2px}
+#modal{z-index:30}
+.ph{width:100%;max-width:340px;height:min(78vh,620px);background:var(--panel);color:var(--ink);border:9px solid #0d0a1c;border-radius:34px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.phbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#0d0a1c;color:#fff}.phbar b{font-size:15px}.phbar button{width:34px;height:30px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer}
+#pscr{flex:1;overflow-y:auto;padding:12px}#pscr h2{margin:0 0 4px;font-size:19px}#pscr p{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:8px}.app{font:inherit;font-size:12px;border:0;background:none;color:var(--ink);cursor:pointer}.app span{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 6px;border-radius:18px;background:linear-gradient(#ffb199,#ff7a59);font-size:30px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+/* — дизайн — */
+body{background:radial-gradient(120% 55% at 50% 0,#4d3d92,#241a45 62%) fixed}
+.hud{padding:10px 14px;gap:8px;background:linear-gradient(#3b2d6e,#2b2152)}
+.coins{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 16px 3px 10px;font-size:25px;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.rate{font-size:12px;opacity:.92}.hb button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.stage{box-shadow:inset 0 -40px 60px -30px rgba(0,0,0,.28)}.pet{filter:drop-shadow(0 10px 8px rgba(0,0,0,.28))}
+.float{font-size:26px;color:#ffe27a;-webkit-text-stroke:1px rgba(0,0,0,.35)}
+.chip{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25)}
+.mini{position:absolute;top:8px;left:10px;display:flex;flex-direction:column;gap:5px;z-index:4;pointer-events:none}.mb{display:flex;align-items:center;gap:5px;font-size:13px}.mb i{display:block;width:72px;height:9px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.25)}.mb b{display:block;height:100%;border-radius:9px;transition:width .4s}
+.panel{background:linear-gradient(var(--panel),var(--card));border-radius:28px 28px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);padding-top:18px}
+.panel::before{content:'';display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:-8px auto 10px}
+.panel h2,#pscr h2{font-size:21px}
+.row{border-radius:20px;background:var(--card);padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.row .e{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(#fff3e6,#ffe3f0);font-size:30px}.row .e svg{width:44px;height:44px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row .e{background:linear-gradient(#4a3d70,#3b2f5c)}}
+button.buy{border-radius:999px;padding:10px 14px;min-width:92px;font-size:14px;background:linear-gradient(#ffa24a,#ff6a3d);box-shadow:0 4px 0 #c2431d,0 8px 14px rgba(255,106,61,.3);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+button.buy:active{transform:translateY(3px);box-shadow:0 1px 0 #c2431d}
+button.buy:disabled{background:var(--line);color:var(--mut);box-shadow:0 3px 0 rgba(0,0,0,.06);text-shadow:none}
+nav{border-top:0;box-shadow:0 -6px 18px rgba(0,0,0,.18);padding:6px 6px 6px}
+nav button{border-radius:16px;padding:6px 0 5px;font-weight:600}nav button.on{background:rgba(255,122,89,.16);box-shadow:inset 0 0 0 2px rgba(255,122,89,.3)}
+.tabs button{border-radius:999px;border-width:0;background:var(--line);color:var(--mut)}.tabs button.on{background:linear-gradient(#ffa24a,#ff6a3d);color:#fff;box-shadow:0 3px 0 #c2431d}
+.bar{height:14px;border-radius:99px;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}.bar i{border-radius:99px;background:linear-gradient(90deg,#3fbf8f,#7be0b8)}
+.toast{background:linear-gradient(#fff,#fff3e6);border-radius:18px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.card{border-radius:28px;background:linear-gradient(var(--panel),var(--card));box-shadow:0 24px 60px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.5)}#deco svg{overflow:visible}
+#pscr .tabs button,#panel .tabs button{border-radius:999px;border:0;background:var(--line);color:var(--mut);box-shadow:none}#pscr .tabs button.on,#panel .tabs button.on{background:linear-gradient(#ffa24a,#ff6a3d);color:#fff;box-shadow:0 3px 0 #c2431d}
+.day{border-radius:14px}.day.cur{background:rgba(255,122,89,.18);border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,89,.25)}
+/* — новая навигация — */
+#nav{display:none}
+.stage{flex:1 1 0;min-height:200px}
+.stage::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.6px) 0 0/28px 28px;pointer-events:none}
+#panel{flex:0 0 0;padding:0 14px;margin:0;overflow:hidden;box-shadow:none;border-radius:26px 26px 0 0;transition:flex-basis .38s cubic-bezier(.2,.9,.3,1),padding .38s}
+#panel.open{flex:0 0 48%;padding:18px 14px 10px;overflow-y:auto;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+#loc{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(#352a64,#241a45);box-shadow:0 -6px 18px rgba(0,0,0,.25);touch-action:none;position:relative;z-index:2}
+.ln{flex:1;color:#fff;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}.ln b{font-size:21px;text-shadow:0 2px 0 rgba(0,0,0,.25)}.ln small{font-size:11px;opacity:.7}
+.grip{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.35);margin-bottom:3px}
+.dots{display:flex;gap:5px;margin-top:3px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .25s}.dots i.on{width:18px;border-radius:6px;background:#ffb199}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}.arr:active{transform:scale(.9)}
+/* — телефон — */
+.ph{position:relative;border:10px solid #0d0a1c;border-radius:42px;background:linear-gradient(160deg,#5b3fd0,#b657d6 55%,#ff8a7a)}
+.modal.show .ph{animation:rise .38s cubic-bezier(.2,.9,.3,1)}@keyframes rise{from{transform:translateY(50px) scale(.95);opacity:0}}
+.notch{position:absolute;top:0;left:50%;width:92px;height:22px;border-radius:0 0 16px 16px;background:#0d0a1c;transform:translateX(-50%);z-index:3}
+.stt{display:flex;justify-content:space-between;padding:6px 20px 0;color:#fff;font-size:12px;font-weight:600}
+.phbar{background:transparent;padding:8px 12px}.phbar button{background:rgba(255,255,255,.2)}
+#pscr.inapp{background:var(--panel);margin:0 8px;border-radius:22px}
+.homebar{flex:none;height:5px;width:110px;border-radius:9px;background:rgba(255,255,255,.75);margin:9px auto;cursor:pointer}
+.apps{gap:20px 6px}.wg{grid-column:1/-1;color:#fff;padding:4px 8px 8px}.wg b{display:block;font-size:46px;font-weight:600;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.25)}.wg small{font-size:14px;opacity:.9}
+.app{position:relative;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.app span{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,var(--g1),var(--g2));box-shadow:0 8px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55);position:relative;font-size:32px;transition:transform .15s}
+.app span::after{content:'';position:absolute;left:0;right:0;top:0;height:48%;border-radius:20px 20px 28px 28px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0))}
+.app:active span{transform:scale(.9)}.bd{position:absolute;top:-4px;left:calc(50% + 18px);width:16px;height:16px;border-radius:50%;background:#ff3b5c;border:2px solid #fff}
 .tabs{display:flex;gap:8px;margin:6px 0 12px}.tabs button{flex:1;font:inherit;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:8px;cursor:pointer}.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .pet.hit{transform:scale(.88) rotate(-4deg)}
 .float{position:absolute;color:#fff;font-weight:700;font-size:22px;text-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;animation:up .8s forwards}
@@ -69,19 +124,35 @@ nav button.on{color:var(--acc);font-weight:700}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);background:#fff;color:#3a2b55;padding:8px 16px;border-radius:14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#amb i,.coin,.pet,.float,.drop,.pet svg,.herd svg{animation:none;transition:none}}
+/* — тёмная тема (в конце, чтобы перебивать всё остальное) — */
+:root,:root:not([data-theme="light"]){--bg:#150f2c;--panel:#241b45;--card:#2f2556;--line:#40346e;--ink:#f1eaff;--mut:#a99bd1}
+body{background:radial-gradient(120% 55% at 50% 0,#33296a,#150f2c 62%) fixed}
+html,body{touch-action:pan-x pan-y;-webkit-touch-callout:none}
+.hud{background:linear-gradient(#2a2050,#1c1538)}#loc{background:linear-gradient(#2a2050,#1a1433)}
+.stage[data-s=room]{background:#40356f}.stage[data-s=bath]{background:#2f7482}.stage[data-s=street]{background:#4a96c4}.stage[data-s=kitchen]{background:#a8703f}
+#deco{filter:brightness(.8) saturate(.95)}.stage::after{background:radial-gradient(transparent 50%,rgba(0,0,0,.38))}
+.ph{background:linear-gradient(160deg,#241660,#4a2477 55%,#6b2a55)}
+.row{border-radius:20px;background:var(--card);border:2px solid var(--line);padding:10px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25)}.row .e{background:linear-gradient(#4a3d80,#3a2f68)}
+button.buy{border-radius:999px;padding:10px 14px;min-width:92px;font-size:14px;background:linear-gradient(#ffa24a,#ff6a3d);box-shadow:0 4px 0 #b83a17,0 8px 14px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+button.buy:active{transform:translateY(3px);box-shadow:0 1px 0 #b83a17}
+button.buy:disabled{background:var(--line);color:var(--mut);box-shadow:0 3px 0 rgba(0,0,0,.25);text-shadow:none}
+.bar{height:14px;border-radius:99px;background:rgba(0,0,0,.3);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}.bar i{border-radius:99px;background:linear-gradient(90deg,#3fbf8f,#7be0b8)}
+.toast{background:linear-gradient(#41357a,#2c2358);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:18px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.chip{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}.float{font-size:26px;color:#ffe27a;-webkit-text-stroke:1px rgba(0,0,0,.4)}
+.card{background:linear-gradient(var(--panel),var(--card));border:2px solid var(--line)}.panel h2,#pscr h2{color:var(--ink)}
 </style></head>
 <body>
-<div class="hud"><div class="coins">🪙 <span id="c">0</span></div><div class="hb"><button id="gift" onclick="openDaily()">🎁</button><button id="snd" onclick="togSnd()">🔊</button></div><div class="rate"><div>+<span id="ips">0</span>/сек</div><div>+<span id="tpw">1</span> за тап</div></div></div>
-<div class="stage" id="stage" data-s="room"><div id="deco"></div><div id="amb"></div><div id="tod"></div><div class="pet" id="pet"><div id="psv"></div><div class="tb" id="tb"></div></div><div class="status" id="chips"></div><div class="herd" id="herd"></div></div>
+<div class="hud"><div class="coins">🪙 <span id="c">0</span></div><div class="hb"><button id="gift" onclick="openDaily()">🎁</button><button id="phn" onclick="openPhone()">📱</button></div><div class="rate"><div>+<span id="ips">0</span><span id="u1">/сек</span></div><div>+<span id="tpw">1</span><span id="u2"> за тап</span></div></div></div>
+<div class="stage" id="stage" data-s="room"><div id="deco"></div><div id="amb"></div><div id="tod"></div><div class="pet" id="pet"><div id="psv"></div><div class="tb" id="tb"></div></div><div class="mini" id="mini"></div><div class="status" id="chips"></div><div class="herd" id="herd"></div></div>
 <div class="panel" id="panel"></div>
-<nav id="nav"></nav>
-<div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeM()"></div>
+<nav id="nav"></nav><div id="loc"></div>
+<div class="toast" id="toast"></div><div class="modal" id="phone" onclick="if(event.target===this)closePhone()"><div class="ph"><div class="notch"></div><div class="stt"><span id="ptm"></span><span>📶 🔋</span></div><div class="phbar"><button id="phb" onclick="phHome()">←</button><b id="pht"></b><button onclick="closePhone()">✕</button></div><div id="pscr"></div><div class="homebar" onclick="phHome()"></div></div></div><div class="modal" id="modal" onclick="if(event.target===this)closeM()"></div>
 <script>
 const P=[['🐟','Рыбка',20,.2],['🐹','Хомяк',100,1],['🐱','Котёнок',500,4],['🐶','Щенок',2200,15],['🦊','Лисёнок',9000,50],['🐼','Панда',40000,180],['🦄','Единорог',200000,800],['🐉','Дракончик',1e6,3500]];
 const B=[['🍪','Печенье','inc',2,30,150,'доход ×2 на 30 с'],['🥞','Блинчики','tap',3,30,300,'тап ×3 на 30 с'],['🍰','Торт','both',2,60,1500,'доход и тап ×2 на 60 с'],['🍖','Пир','inc',5,20,6000,'доход ×5 на 20 с']];
-const L=[['room','🛋️','Комната'],['bath','🛁','Ванна'],['street','🌳','Улица'],['kitchen','🍳','Кухня'],['shop','🛍️','Магазин'],['rew','🎁','Награды']];
+const L=[['room','🛋️','Комната'],['bath','🛁','Ванна'],['street','🌳','Улица'],['kitchen','🍳','Кухня']];
 const D={room:['🖼️','🪴','🕰️'],bath:['🫧','🧼','🫧'],street:['☀️','🌳','🦋'],kitchen:['🥕','🍳','🥖'],shop:['🎀','🛍️','⭐']};
-let S={c:0,lvl:0,bed:0,auto:0,tab:'pets',n:{},clean:100,food:100,hat:-1,hats:{},snd:true,st:{taps:0,earn:0,soaps:0},dr:{d:'',s:0},ac:{},pp:{},fur:{},rtab:'q',refs:0,rc:0,bo:{},walk:0,t:Date.now()},loc='room';
+let S={c:0,lvl:0,bed:0,auto:0,tab:'pets',n:{},clean:100,food:100,hat:-1,hats:{},snd:true,st:{taps:0,earn:0,soaps:0},dr:{d:'',s:0},ac:{},pp:{},fur:{},rtab:'q',refs:0,rc:0,sfx:true,mus:true,lang:'',bo:{},walk:0,t:Date.now()},loc='room';
 try{const r=localStorage.getItem('fluffy');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const $=i=>document.getElementById(i),now=()=>Date.now();
 function f(n){if(n<1e3)return n%1?n.toFixed(1):''+Math.floor(n);const u=['K','M','B','T'];let i=-1;while(n>=1e3&&i<3){n/=1e3;i++}return n.toFixed(n<10?2:1)+u[i]}
@@ -90,7 +161,7 @@ const mulI=()=>(on('inc')?S.bo.im:1)*(on('both')?S.bo.bm:1);
 function ips(){let s=0;P.forEach((p,i)=>s+=p[3]*(S.n[i]||0));return s*(1+.1*S.bed+.05*nf())*(on('soap')?S.bo.sm:1)*(S.food>=50?1:S.food>=20?.8:.5)*(S.clean>=50?1.25:1)*(on('inc')?S.bo.im:1)*(on('both')?S.bo.bb:1)}
 function tpw(){return (1+S.lvl)*(on('tap')?S.bo.tm:1)*(on('both')?S.bo.bb:1)}
 const pc=i=>Math.ceil(P[i][2]*Math.pow(1.15,S.n[i]||0)),uc=()=>Math.ceil(50*Math.pow(1.6,S.lvl));
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function toast(m){const t=$('toast');t.textContent=T(m);t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
 function fl(txt,x,y){const e=document.createElement('div');e.className='float';e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';$('stage').appendChild(e);setTimeout(()=>e.remove(),800)}
 function topPet(){let t=-1;P.forEach((p,i)=>{if(S.n[i])t=i});return t}
 function tap(e){const v=tpw();S.c+=v;S.st.earn+=v;S.st.taps++;click();if(loc==='bath')S.clean=Math.min(100,S.clean+1.5);
@@ -120,9 +191,9 @@ function pv(i){const o='<svg viewBox="0 0 120 120">',sh='<ellipse cx="60" cy="11
 const SO=[['Розовое мыло','#ff8fb8',1.5,45,150],['Золотое мыло','#ffc94a',2.5,60,700],['Алмазное мыло','#6fe0ff',4,90,2800]];
 const sp=c=>`<svg viewBox="0 0 48 48"><rect x="5" y="16" width="38" height="22" rx="9" fill="${c}"/><rect x="10" y="20" width="26" height="6" rx="3" fill="#fff" opacity=".45"/><circle cx="36" cy="10" r="5" fill="#fff" opacity=".85"/><circle cx="28" cy="6" r="3" fill="#fff" opacity=".7"/><path d="M12 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/></svg>`;
 function buySoap(i){const s=SO[i];if(S.c<s[4])return;S.c-=s[4];S.bo.soap=now()+s[3]*1000;S.bo.sm=s[2];S.clean=100;toast(s[0]+': доход ×'+s[2]);S.st.soaps++;ding();paint()}
-const sv=s=>'<svg viewBox="0 0 360 330" preserveAspectRatio="xMidYMax meet">'+s+'</svg>',fr=c=>`<rect y="190" width="360" height="140" fill="${c}"/>`,A=n=>[...Array(n)].map((_,i)=>i),C=['#ff6b6b','#4ecdc4','#ffd93d','#a78bfa','#6bcf7f'];
+const sv=s=>'<svg viewBox="0 0 360 330" preserveAspectRatio="xMidYMax meet">'+s+'</svg>',fr=c=>`<rect x="-600" y="190" width="1560" height="140" fill="${c}"/>`,A=n=>[...Array(n)].map((_,i)=>i),C=['#ff6b6b','#4ecdc4','#ffd93d','#a78bfa','#6bcf7f'];
 const SC={
-room:sv(fr('#8a5a44')+`<rect y="184" width="360" height="8" fill="#5e3b2c"/><rect x="138" y="44" width="84" height="78" rx="6" fill="#f4e9d8"/><rect x="146" y="52" width="68" height="62" fill="#9fd8ff"/><path d="M180 52v62M146 83h68" stroke="#f4e9d8" stroke-width="4"/><ellipse cx="180" cy="288" rx="150" ry="36" fill="#f7a8c4"/><ellipse cx="180" cy="288" rx="124" ry="28" fill="#ffd36e"/><ellipse cx="180" cy="288" rx="96" ry="20" fill="#7fd6c2"/><rect x="8" y="100" width="112" height="52" rx="14" fill="#c9425c"/><rect x="8" y="132" width="112" height="50" rx="14" fill="#e0556f"/><rect x="22" y="136" width="42" height="32" rx="9" fill="#f0708a"/><rect x="66" y="136" width="42" height="32" rx="9" fill="#f0708a"/><rect x="0" y="120" width="22" height="64" rx="10" fill="#b83a53"/><rect x="106" y="120" width="22" height="64" rx="10" fill="#b83a53"/><rect x="18" y="182" width="8" height="9" fill="#5e3b2c"/><rect x="102" y="182" width="8" height="9" fill="#5e3b2c"/><rect x="236" y="152" width="120" height="38" rx="5" fill="#5b3a29"/><path d="M280 90l-12-20M312 90l12-20" stroke="#ddd" stroke-width="3"/><rect x="244" y="88" width="104" height="62" rx="6" fill="#1b1b2b"/><rect x="250" y="94" width="92" height="50" rx="3" fill="#3fd0ff"/><path d="M286 108l18 11-18 11z" fill="#fff"/><rect x="286" y="150" width="20" height="6" fill="#333"/>`),
+room:sv(fr('#8a5a44')+`<rect x="-600" y="184" width="1560" height="8" fill="#5e3b2c"/><rect x="138" y="44" width="84" height="78" rx="6" fill="#f4e9d8"/><rect x="146" y="52" width="68" height="62" fill="#9fd8ff"/><path d="M180 52v62M146 83h68" stroke="#f4e9d8" stroke-width="4"/><ellipse cx="180" cy="288" rx="150" ry="36" fill="#f7a8c4"/><ellipse cx="180" cy="288" rx="124" ry="28" fill="#ffd36e"/><ellipse cx="180" cy="288" rx="96" ry="20" fill="#7fd6c2"/><rect x="8" y="100" width="112" height="52" rx="14" fill="#c9425c"/><rect x="8" y="132" width="112" height="50" rx="14" fill="#e0556f"/><rect x="22" y="136" width="42" height="32" rx="9" fill="#f0708a"/><rect x="66" y="136" width="42" height="32" rx="9" fill="#f0708a"/><rect x="0" y="120" width="22" height="64" rx="10" fill="#b83a53"/><rect x="106" y="120" width="22" height="64" rx="10" fill="#b83a53"/><rect x="18" y="182" width="8" height="9" fill="#5e3b2c"/><rect x="102" y="182" width="8" height="9" fill="#5e3b2c"/><rect x="236" y="152" width="120" height="38" rx="5" fill="#5b3a29"/><path d="M280 90l-12-20M312 90l12-20" stroke="#ddd" stroke-width="3"/><rect x="244" y="88" width="104" height="62" rx="6" fill="#1b1b2b"/><rect x="250" y="94" width="92" height="50" rx="3" fill="#3fd0ff"/><path d="M286 108l18 11-18 11z" fill="#fff"/><rect x="286" y="150" width="20" height="6" fill="#333"/>`),
 bath:sv(`<path d="M0 70h360M0 130h360M60 0v190M120 0v190M180 0v190M240 0v190M300 0v190" stroke="#fff" opacity=".22" stroke-width="3"/>`+fr('#3a9aa8')+`<path d="M0 235h360M0 285h360M90 190v140M180 190v140M270 190v140" stroke="#fff" opacity=".25" stroke-width="3"/><ellipse cx="180" cy="84" rx="38" ry="44" fill="#e9fbff" stroke="#f3d27a" stroke-width="5"/><path d="M160 70q10-14 24-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="180" cy="290" rx="112" ry="26" fill="#ff9ec4"/><ellipse cx="180" cy="290" rx="82" ry="17" fill="#ffc2dc"/><circle cx="22" cy="192" r="7" fill="#cfd8dc"/><circle cx="120" cy="192" r="7" fill="#cfd8dc"/><rect x="4" y="128" width="132" height="64" rx="22" fill="#fff"/><rect x="14" y="126" width="112" height="14" rx="7" fill="#8fe3ff"/><path d="M112 128V96q0-10-10-10H88" stroke="#cfd8dc" stroke-width="7" fill="none"/><circle cx="30" cy="120" r="8" fill="#fff" stroke="#bfefff"/><circle cx="52" cy="110" r="6" fill="#fff" stroke="#bfefff"/><circle cx="74" cy="121" r="9" fill="#fff" stroke="#bfefff"/><rect x="298" y="98" width="48" height="52" rx="8" fill="#fff"/><rect x="294" y="90" width="56" height="12" rx="6" fill="#e3f4f7"/><circle cx="322" cy="96" r="4" fill="#bbb"/><path d="M244 152h66v24q0 20-33 20t-33-20z" fill="#fff"/><ellipse cx="277" cy="150" rx="36" ry="9" fill="#fff" stroke="#d4eef2" stroke-width="3"/><rect x="262" y="192" width="32" height="8" rx="3" fill="#e3f4f7"/>`),
 street:sv(`<circle cx="300" cy="40" r="26" fill="#ffd93d"/><ellipse cx="90" cy="40" rx="42" ry="14" fill="#fff"/><ellipse cx="120" cy="30" rx="28" ry="12" fill="#fff"/><ellipse cx="90" cy="190" rx="170" ry="44" fill="#5fb85f"/>`+fr('#6cc36a')+`<ellipse cx="180" cy="290" rx="190" ry="46" fill="#7ed67a"/>`+A(9).map(i=>`<rect x="${i*42}" y="168" width="26" height="30" rx="4" fill="#fff"/>`).join('')+`<rect x="28" y="110" width="24" height="88" fill="#8a5a35"/><circle cx="40" cy="92" r="42" fill="#3fa34d"/><circle cx="12" cy="120" r="28" fill="#4cb85a"/><circle cx="70" cy="118" r="30" fill="#4cb85a"/><circle cx="30" cy="96" r="5" fill="#ff5d5d"/><circle cx="58" cy="108" r="5" fill="#ff5d5d"/><rect x="276" y="112" width="6" height="84" fill="#ff7a59"/><rect x="322" y="112" width="6" height="84" fill="#ff7a59"/><rect x="268" y="106" width="66" height="8" rx="3" fill="#ff7a59"/><path d="M272 120Q240 142 214 196" stroke="#ffc93c" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M334 114v82M348 114v82M334 134h14M334 154h14M334 174h14" stroke="#ffa400" stroke-width="3"/><circle cx="150" cy="212" r="6" fill="#ff8fb8"/><circle cx="228" cy="222" r="6" fill="#ffd93d"/><circle cx="100" cy="240" r="6" fill="#fff"/><circle cx="300" cy="256" r="6" fill="#ff8fb8"/>`),
 kitchen:sv(fr('#c9703e')+`<path d="M0 236h360M0 282h360M90 190v140M180 190v140M270 190v140" stroke="#fff" opacity=".22" stroke-width="3"/><rect x="140" y="40" width="80" height="64" rx="5" fill="#fff3dc"/><rect x="147" y="47" width="66" height="50" fill="#9fd8ff"/><path d="M180 47v50" stroke="#fff3dc" stroke-width="4"/><circle cx="100" cy="66" r="14" fill="#3a3a4a"/><path d="M100 80v18" stroke="#3a3a4a" stroke-width="5"/><circle cx="248" cy="66" r="11" fill="#9aa5b1"/><rect x="8" y="56" width="68" height="136" rx="8" fill="#e8eef2"/><path d="M8 108h68" stroke="#c5d0d8" stroke-width="3"/><rect x="62" y="72" width="5" height="26" rx="2" fill="#9aa5b1"/><rect x="62" y="120" width="5" height="36" rx="2" fill="#9aa5b1"/><rect x="236" y="144" width="124" height="48" fill="#8a4f2c"/><rect x="232" y="134" width="132" height="12" fill="#f6e7d2"/><rect x="262" y="106" width="48" height="28" rx="5" fill="#9aa5b1"/><path d="M276 98q-6-10 0-18M296 98q-6-10 0-18" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="180" cy="290" rx="130" ry="28" fill="#e85d5d"/><ellipse cx="180" cy="290" rx="100" ry="19" fill="#ffd9b0"/>`),
@@ -141,14 +212,14 @@ const stat=k=>k==='pets'?Object.values(S.n).reduce((a,b)=>a+b,0):k==='streak'?S.
 function claim(i){const a=ACH[i];if(S.ac[i]||stat(a[0])<a[1])return;S.ac[i]=1;S.c+=a[2];toast('Награда: 🪙 '+f(a[2]));ding();paint()}
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),canDaily=()=>S.dr.d!==dk(new Date()),nextS=()=>S.dr.d===dk(new Date(Date.now()-864e5))?S.dr.s+1:1,dayNo=()=>(nextS()-1)%7+1,DM=[100,200,300,500,800,1200,2000],dbase=()=>1;
 function closeM(){$('modal').classList.remove('show')}
-function openDaily(){const can=canDaily(),k=can?dayNo()-1:(S.dr.s-1)%7,b=dbase();$('modal').innerHTML=`<div class='card'><h2>Ежедневный подарок</h2><p>${can?'Забери награду за сегодня':'Сегодня уже получено, приходи завтра'}</p><div class='days'>${DM.map((x,i)=>`<div class='day ${i===k&&can?'cur':''} ${i<k||(i===k&&!can)?'done':''}'>День ${i+1}<br>🪙 ${f(b*x)}</div>`).join('')}</div><button class='buy' ${can?'':'disabled'} onclick='claimDaily()'>Забрать</button> <button class='buy' style='background:var(--line);color:var(--ink);box-shadow:none' onclick='closeM()'>Закрыть</button></div>`;$('modal').classList.add('show')}
+function openDaily(){const can=canDaily(),k=can?dayNo()-1:(S.dr.s-1)%7,b=dbase();$('modal').innerHTML=T(`<div class='card'><h2>Ежедневный подарок</h2><p>${can?'Забери награду за сегодня':'Сегодня уже получено, приходи завтра'}</p><div class='days'>${DM.map((x,i)=>`<div class='day ${i===k&&can?'cur':''} ${i<k||(i===k&&!can)?'done':''}'>День ${i+1}<br>🪙 ${f(b*x)}</div>`).join('')}</div><button class='buy' ${can?'':'disabled'} onclick='claimDaily()'>Забрать</button> <button class='buy' style='background:var(--line);color:var(--ink);box-shadow:none' onclick='closeM()'>Закрыть</button></div>`);$('modal').classList.add('show')}
 function claimDaily(){if(!canDaily())return;const s=nextS(),r=dbase()*DM[(s-1)%7];S.c+=r;S.st.earn+=r;S.dr={d:dk(new Date()),s};closeM();toast('Подарок: 🪙 '+f(r));ding();paint()}
 const BOT='FluffyHomee_bot',APP='app';
 function invite(){const tg=window.Telegram&&Telegram.WebApp,id=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||S.uid||(S.uid=Math.random().toString(36).slice(2,8)),url='https://t.me/'+BOT+'/'+APP+'?startapp=ref'+id;
  try{if(tg&&tg.initData){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('Заходи в Пушистый дом и собирай питомцев!'));return}}catch(e){}
  try{navigator.clipboard.writeText(url).then(()=>toast('Ссылка скопирована'),()=>toast(url))}catch(e){toast(url)}}
-function beep(q,d){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=q;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function hap(){try{const h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred('light');else if(S.snd&&navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+function beep(q,d){if(!S.sfx)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=q;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function hap(){try{const h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred('light');else if(S.sfx&&navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 function ding(){beep(880,.18);hap()}
 function click(){const t=now();if(t-lt<70)return;lt=t;beep(520+Math.random()*200,.05);hap()}
 function togSnd(){S.snd=!S.snd;$('snd').textContent=S.snd?'🔊':'🔇';if(S.snd)ding()}
@@ -168,7 +239,7 @@ const FU=[['Картина',800,"<rect x='22' y='28' width='44' height='36' fill
 const fv=i=>`<svg viewBox='${FU[i][3]}'>${FU[i][2]}</svg>`,nf=()=>Object.keys(S.fur).length;
 function buyFur(i){const c=FU[i][1];if(S.fur[i]||S.c<c)return;S.c-=c;S.fur[i]=1;ding();pop();toast(FU[i][0]+' появился в комнате');paint()}
 let dg=null;
-$('stage').addEventListener('pointerdown',e=>{const t=e.target.closest('.pet,.hp');if(!t)return;const k=t.id==='pet'?'m':t.dataset.i;dg={t,k,x:e.clientX,y:e.clientY,o:S.pp[k]||[0,0],r:t.getBoundingClientRect(),s:$('stage').getBoundingClientRect(),mv:0,id:e.pointerId};try{t.setPointerCapture(e.pointerId)}catch(_){}});
+$('stage').addEventListener('pointerdown',e=>{const t=e.target.closest('.pet,.hp');if(!t){if(sheet)setSheet(false);return}const k=t.id==='pet'?'m':t.dataset.i;dg={t,k,x:e.clientX,y:e.clientY,o:S.pp[k]||[0,0],r:t.getBoundingClientRect(),s:$('stage').getBoundingClientRect(),mv:0,id:e.pointerId};try{t.setPointerCapture(e.pointerId)}catch(_){}});
 addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;let dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!dg.mv&&Math.hypot(dx,dy)<8)return;dg.mv=1;dg.t.classList.add('drag');
  dx=Math.max(dg.s.left-dg.r.left,Math.min(dg.s.right-dg.r.right,dx));dy=Math.max(dg.s.top-dg.r.top,Math.min(dg.s.bottom-dg.r.bottom,dy));
  S.pp[dg.k]=[dg.o[0]+dx,dg.o[1]+dy];dg.t.style.translate=S.pp[dg.k][0]+'px '+S.pp[dg.k][1]+'px'});
@@ -188,6 +259,34 @@ async function loadTop(){TOP=null;paint();const r=await api('top');TOP=r||{err:1
 function topHtml(){if(!TG())return '<p>Рейтинг доступен, когда игра открыта в Telegram.</p>';if(!TOP)return '<p>Загрузка…</p>';if(TOP.err)return '<p>Не удалось загрузить рейтинг. Попробуй позже.</p>';return '<p>Топ-10 по заработанным монетам</p>'+TOP.rows.map((r,i)=>row(['🥇','🥈','🥉'][i]||'#'+(i+1),esc(r.name),'🪙 '+f(r.earned),'','',0)).join('')+(TOP.me?'<p>Твоё место: '+TOP.me+'</p>':'')}
 function frHtml(){const n=S.refs||0,u=n-(S.rc||0);return '<p>За каждого друга, который зайдёт по твоей ссылке, ты получишь монеты.</p>'+row('👥','Позвать друга','за каждого друга 🪙 1000','Позвать','invite()',false)+row('🤝','Приглашено друзей',n+(u>0?' · награда ждёт':''),u>0?'Забрать':'',u>0?'claimRefs()':'',0)}
 function claimRefs(){const u=(S.refs||0)-(S.rc||0);if(u<=0)return;S.rc=S.refs;const r=u*1000;S.c+=r;S.st.earn+=r;ding();toast('Друзья: 🪙 '+f(r));paint();syncSave()}
+let ph=null,mt=null,ms=0;
+$('pscr').addEventListener('pointerdown',()=>pdn=1);
+function openPhone(){ph='home';$('phone').classList.add('show');paint()}
+function closePhone(){ph=null;$('phone').classList.remove('show');paint()}
+function phHome(){ph='home';paint()}
+function openApp(a,t){if(a==='rew')S.rtab=t||'q';ph=a;$('phone').classList.add('show');paint();if(t==='top')loadTop()}
+function setLang(){S.lang=S.lang==='ru'?'en':'ru';applyLang()}
+function togMus(){S.mus=!S.mus;music();paint()}
+function togSfx(){S.sfx=!S.sfx;if(S.sfx)ding();paint()}
+function applyLang(){$('u1').textContent=T('/сек');$('u2').textContent=T(' за тап');document.documentElement.lang=S.lang;$('nav')._l=null;$('tb')._t=null;paint();hud()}
+function tone(q,d,g,ty){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=ty||'sine';o.frequency.value=q;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const BARS=[[5,7,6,4,5,3,4,2],[4,6,5,3,4,2,3,1],[3,5,4,2,3,1,2,0],[2,4,3,1,2,null,1,0]],NT=[261.63,293.66,329.63,392,440,523.25,587.33,659.25],BS=[130.81,110,98,98];
+function mstep(){const b=(ms>>3)%4,n=BARS[b][ms&7];if(n!=null)tone(NT[n],.55,.03,'triangle');if((ms&7)===0)tone(BS[b],1.4,.035);ms++}
+function music(){clearInterval(mt);mt=null;if(S.mus&&!document.hidden)mt=setInterval(mstep,340)}
+addEventListener('pointerdown',()=>{if(S.mus&&!mt)music();if(ac&&ac.state==='suspended')ac.resume()});
+addEventListener('visibilitychange',music);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))beep(660,.05)},true);
+const EN={'Чистый питомец приносит +25% дохода':'A clean pet earns +25% income','Прогулка принесла':'Walk brought','Потяни вверх':'Swipe up','Потяни вниз':'Swipe down','Тапай питомца. Новых друзей и улучшения ищи в магазине.':'Tap your pet. Find new friends and upgrades in the shop.','Чистота выше 50% даёт +25% к доходу. Она медленно падает. Тап по питомцу тоже чуть-чуть моет.':'Cleanliness above 50% gives +25% income. It slowly drops. Tapping the pet also cleans a little.','Питомцы гуляют и находят монеты. Награда растёт вместе с доходом.':'Pets go for a walk and find coins. The reward grows with your income.','Покорми питомцев, и они поработают в усиленном режиме. Сытость выше 50% даёт полный доход.':'Feed your pets and they will work harder. Fullness above 50% gives full income.','За каждого друга, который зайдёт по твоей ссылке, ты получишь монеты.':'You get coins for each friend who joins via your link.','Рейтинг доступен, когда игра открыта в Telegram.':'Ranking is available when the game is opened in Telegram.','Не удалось загрузить рейтинг. Попробуй позже.':'Could not load the ranking. Try again later.','Сегодня уже получено, приходи завтра':'Already claimed today, come back tomorrow','Топ-10 по заработанным монетам':'Top 10 by coins earned','Забери награду за сегодня':'Claim today’s reward','куплено · +5% к доходу':'owned · +5% income','сам тапает 1 раз/сек':'taps itself once/sec','Бонус за приглашение:':'Invite bonus:','Пока тебя не было:':'While you were away:','Подарок! Доход ×':'Gift! Income ×','Нужны новые питомцы?':'Need new pets?','загляни в магазин':'visit the shop','Ежедневный подарок':'Daily gift','Ссылка скопирована':'Link copied','появился в комнате':'is now in your room',', появится в комнате':', appears in the room','Приглашено друзей':'Friends invited','За каждого друга':'Per friend','за каждого друга':'per friend','Всего заработано':'Total earned','Звуки и нажатия':'Sounds & taps','носят все питомцы':'worn by all pets','Книжная полка':'Bookshelf','Кресло-мешок':'Bean bag','Помыть питомца':'Wash pet','Алмазное мыло':'Diamond soap','Розовое мыло':'Pink soap','Золотое мыло':'Gold soap','доход и тап ×':'income & tap ×','Сильные лапки':'Strong paws','Мягкая лежанка':'Cozy bed','Позвать друга':'Invite a friend','Загрузка…':'Loading…','Твоё место:':'Your rank:','награда ждёт':'reward waiting','приходи завтра':'come back tomorrow','Всего тапов':'Total taps','+15% чистоты':'+15% clean','+40 сытости':'+40 fullness','Миска корма':'Food bowl','готовы идти':'ready to go','В магазин':'To shop','Находка:':'Found:','Подарок:':'Gift:','Награда:':'Reward:','Друзья:':'Friends:','выключена':'off','выключены':'off','включена':'on','включены':'on','Настройки':'Settings','Телефон':'Phone','Музыка':'Music','Язык':'Language','Рыбка':'Fish','Хомяк':'Hamster','Котёнок':'Kitten','Щенок':'Puppy','Лисёнок':'Fox cub','Панда':'Panda','Единорог':'Unicorn','Дракончик':'Dragon','Комната':'Room','Ванна':'Bath','Улица':'Outside','Кухня':'Kitchen','Магазин':'Shop','Питомцы':'Pets','Улучшения':'Upgrades','Одежда':'Clothes','Мебель':'Furniture','Помощник':'Helper','Бант':'Bow','Кепка':'Cap','Цилиндр':'Top hat','Корона':'Crown','Картина':'Painting','Торшер':'Floor lamp','Аквариум':'Aquarium','Прогулка':'Walk','Гулять':'Go','Печенье':'Cookie','Блинчики':'Pancakes','Торт':'Cake','Пир':'Feast','Награды':'Rewards','Задания':'Quests','Рейтинг':'Ranking','Друзья':'Friends','Позвать':'Invite','Забрать':'Claim','Закрыть':'Close','Рекорды':'Records','голодный':'hungry','грязнуля':'grubby','надета':'equipped','куплено':'owned','Снять':'Remove','Надеть':'Wear','Мыть':'Wash','доход ×':'income ×','тап ×':'tap ×','к тапу':'per tap','к доходу':'income','уровень':'level','каждый':'each','серия':'streak','/сек':'/sec',' за тап':' per tap','Выкл':'Off','Вкл':'On'};
+const ENK=Object.keys(EN).sort((a,b)=>b.length-a.length),RX=[[/Сделай (\S+) тапов/g,'Make $1 taps'],[/Собери (\d+) питомцев/g,'Collect $1 pets'],[/Заработай (\S+) монет/g,'Earn $1 coins'],[/Используй мыло (\d+) раз/g,'Use soap $1 times'],[/Заходи (\d+) дней подряд/g,'Log in $1 days in a row'],[/вернутся через (\d+) с/g,'back in $1 s'],[/ ещё (\d+) с/g,' $1 s left'],[/ на (\d+) с/g,' for $1 s'],[/День (\d+) из 7 ждёт тебя/g,'Day $1 of 7 is waiting'],[/День (\d+)/g,'Day $1']];
+function T(s){if(S.lang!=='en')return s;for(const r of RX)s=s.replace(r[0],r[1]);for(const k of ENK)if(s.includes(k))s=s.split(k).join(EN[k]);return s}
+let sheet=false,lk='',sw=null,ty=null;
+function locPaint(){const i=L.findIndex(x=>x[0]===loc),l=L[i],k=loc+S.lang+sheet;if(k===lk)return;lk=k;$('loc').innerHTML=`<button class="arr" onclick="go(-1)">‹</button><div class="ln"><div class="grip"></div><b>${l[1]} ${T(l[2])}</b><small>${T(sheet?'Потяни вниз':'Потяни вверх')}</small><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div><button class="arr" onclick="go(1)">›</button>`}
+function go(d){loc=L[(L.findIndex(x=>x[0]===loc)+d+L.length)%L.length][0];paint()}
+function setSheet(v){sheet=v;$('panel').classList.toggle('open',v);lk='';locPaint()}
+$('loc').addEventListener('pointerdown',e=>{if(e.target.closest('.arr'))return;sw={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy<-25)setSheet(true);else if(dy>25)setSheet(false);else if(Math.abs(dx)<10&&Math.abs(dy)<10)setSheet(!sheet)});
+$('panel').addEventListener('touchstart',e=>{ty=$('panel').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+$('panel').addEventListener('touchend',e=>{if(ty!=null&&e.changedTouches[0].clientY-ty>70)setSheet(false);ty=null},{passive:true});
 function buyPet(i){const c=pc(i);if(S.c>=c){S.c-=c;S.n[i]=(S.n[i]||0)+1;ding();pop();paint()}}
 function upTap(){const c=uc();if(S.c>=c){S.c-=c;S.lvl++;paint()}}
 function boost(i){const b=B[i];if(S.c<b[5])return;S.c-=b[5];const k=b[2],e=now()+b[4]*1000;
@@ -196,10 +295,14 @@ function wash(){S.clean=Math.min(100,S.clean+15);toast('Чистый питом�
 function go(){if(now()<S.walk)return;const r=Math.max(30,ips()*45)*(.6+Math.random()*.9);S.c+=r;S.walk=now()+25000;toast('Прогулка принесла 🪙 '+f(r));paint()}
 function row(e,t,s,cost,fn,dis){return `<div class="row"><div class="e">${e}</div><div class="t"><b>${t}</b><small>${s}</small></div>${cost?`<button class="buy" ${dis?'disabled':''} onclick="${fn}">${cost}</button>`:''}</div>`}
 function paint(){
- const p=$('panel');let h='';
+ const real=loc;if(ph)loc=ph;const p=ph?$('pscr'):$('panel');let h='';
  if(loc==='room'){h=`<h2>Комната</h2><p>Тапай питомца. Новых друзей и улучшения ищи в магазине.</p>`;
   P.forEach((q,i)=>{if(S.n[i])h+=row(pv(i),q[1]+' ×'+S.n[i],'+'+f(q[3]*S.n[i])+'/сек','',''  ,0)});
-  h+=row('🛍️','Нужны новые питомцы?','загляни в магазин','В магазин',"loc='shop';paint()",false)}
+  h+=row('🛍️','Нужны новые питомцы?','загляни в магазин','В магазин',"openApp('shop')",false)}
+ if(loc==='home'){h=`<div class="apps">${[['shop','🛍️','Магазин'],['rew:fr','👥','Друзья'],['rew:q','🏆','Награды'],['rew:top','📊','Рейтинг'],['set','⚙️','Настройки']].map(a=>{const q=a[0].split(':');return `<button class="app" onclick="openApp('${q[0]}','${q[1]||''}')"><span>${a[1]}</span>${a[2]}</button>`}).join('')}</div>`}
+ if(loc==='home'){const d=new Date(),ap=[['shop','🛍️','Магазин','#ff9a9e','#ff5e7e'],['rew:fr','👥','Друзья','#74c0ff','#3a7bd5'],['rew:q','🏆','Награды','#ffd86f','#ff9f1c'],['rew:top','📊','Рейтинг','#7be0a4','#1fae6a'],['set','⚙️','Настройки','#c3b4ff','#7a5af8']];
+  h=`<div class="apps"><div class="wg"><b>${d.toTimeString().slice(0,5)}</b><small>${d.toLocaleDateString(S.lang==='en'?'en-US':'ru-RU',{weekday:'long',day:'numeric',month:'long'})}</small></div>${ap.map(a=>{const q=a[0].split(':');return `<button class="app" style="--g1:${a[3]};--g2:${a[4]}" onclick="openApp('${q[0]}','${q[1]||''}')"><span>${a[1]}</span>${a[2]}${canDaily()&&a[0]==='rew:q'?'<i class="bd"></i>':''}</button>`}).join('')}</div>`}
+ if(loc==='set'){h=`<h2>Настройки</h2>`+row('🌐','Язык',S.lang==='ru'?'Русский':'English',S.lang==='ru'?'EN':'RU','setLang()',0)+row('🎵','Музыка',S.mus?'включена':'выключена',S.mus?'Выкл':'Вкл','togMus()',0)+row('🔔','Звуки и нажатия',S.sfx?'включены':'выключены',S.sfx?'Выкл':'Вкл','togSfx()',0)}
  if(loc==='shop'){h=`<h2>Магазин</h2><div class="tabs"><button class="${S.tab==='pets'?'on':''}" onclick="S.tab='pets';paint()">🐾 Питомцы</button><button class="${S.tab==='up'?'on':''}" onclick="S.tab='up';paint()">✨ Улучшения</button><button class="${S.tab==='hat'?'on':''}" onclick="S.tab='hat';paint()">👒 Одежда</button><button class="${S.tab==='fur'?'on':''}" onclick="S.tab='fur';paint()">🛋️ Мебель</button></div>`;
   if(S.tab==='pets')P.forEach((q,i)=>h+=row(pv(i),q[1]+(S.n[i]?' ×'+S.n[i]:''),'+'+q[3]+'/сек каждый','🪙 '+f(pc(i)),`buyPet(${i})`,S.c<pc(i)));
   else if(S.tab==='up')U.forEach((u,i)=>h+=row(u[1],u[2],u[3](S[u[0]]),'🪙 '+f(ucost(u)),`buyUp(${i})`,S.c<ucost(u)));
@@ -216,13 +319,14 @@ function paint(){
   SO.forEach((s,i)=>{const l=Math.max(0,Math.ceil(((S.bo.soap||0)-now())/1000));h+=row(sp(s[1]),s[0],`доход ×${s[2]} на ${s[3]} с`+(l&&S.bo.sm===s[2]?` · ещё ${l} с`:''),'🪙 '+f(s[4]),`buySoap(${i})`,S.c<s[4])})}
  if(loc==='street'){const w=Math.max(0,Math.ceil((S.walk-now())/1000));h=`<h2>Улица</h2><p>Питомцы гуляют и находят монеты. Награда растёт вместе с доходом.</p>`+row('🦮','Прогулка',w?'вернутся через '+w+' с':'готовы идти','Гулять','go()',w>0)}
  if(loc==='kitchen'){h=`<h2>Кухня</h2><p>Покорми питомцев, и они поработают в усиленном режиме. Сытость выше 50% даёт полный доход.</p><div class="bar"><i style="width:${Math.round(S.food/5)*5}%"></i></div>`+row('🥣','Миска корма','+40 сытости','🪙 '+f(fc()),'feed()',S.c<fc()||S.food>=100);B.forEach((b,i)=>{const l=Math.max(0,Math.ceil(((S.bo[b[2]]||0)-now())/1000));h+=row(b[0],b[1],b[6]+(l?' · ещё '+l+' с':''),'🪙 '+f(b[5]),`boost(${i})`,S.c<b[5])})}
- if(p._h!==h&&!pdn){const sc=p.scrollTop;p.innerHTML=h;p._h=h;p.scrollTop=sc}
+ loc=real;if(ph){$('pht').textContent=T({home:'Телефон',shop:'Магазин',rew:'Награды',set:'Настройки'}[ph]);$('phb').style.visibility=ph==='home'?'hidden':'visible';$('pscr').classList.toggle('inapp',ph!=='home');$('ptm').textContent=new Date().toTimeString().slice(0,5)}
+ const hh=T(h);if(p._h!==hh&&!pdn){const sc=p.scrollTop;p.innerHTML=hh;p._h=hh;p.scrollTop=sc}
  $('stage').dataset.s=loc;{const T=tod(),k=loc+T+(loc==='room'?Object.keys(S.fur).join():'');if($('deco').dataset.l!==k){$('deco').dataset.l=k;let s=SC[loc];if(loc==='street'&&T==='n')s=s.replace('fill="#ffd93d"','fill="#f4f1de"');if(loc==='room'){if(T!=='d')s=s.replace('fill="#9fd8ff"',T==='n'?'fill="#16204a"':'fill="#f6a96b"');s=s.replace('</svg>',Object.keys(S.fur).map(i=>FU[i][2]).join('')+'</svg>')}$('deco').innerHTML=s;$('tod').innerHTML=T==='n'&&loc==='street'?A(14).map(i=>`<b style='left:${(i*53)%92+3}%;top:${(i*29)%35+3}%'></b>`).join(''):'';amb()}$('stage').dataset.t=loc==='street'||loc==='room'?T:'d'}
  const tp=topPet(),own=P.map((_,i)=>i).filter(i=>S.n[i]&&i!==tp),ky=tp+'|'+own+'|'+S.hat+'|'+md()+(S.clean<50);
  if($('pet').dataset.k!==ky){$('pet').dataset.k=ky;$('pet').classList.toggle('aura',tp>=5);$('psv').innerHTML=pv(tp);$('herd').innerHTML=own.slice(-3).map(i=>`<div class='hp' data-i='${i}' style='translate:${(S.pp[i]||[0,0]).map(v=>v+'px').join(' ')}'>${pv(i)}</div>`).join('')}
- if($('nav')._l!==loc){$('nav')._l=loc;$('nav').innerHTML=L.map(l=>`<button class="${l[0]===loc?'on':''}" onclick="loc='${l[0]}';paint()"><span>${l[1]}</span>${l[2]}</button>`).join('')}hud()}
-function hud(){$('c').textContent=f(S.c);$('ips').textContent=f(ips());$('tpw').textContent=f(tpw());$('gift').classList.toggle('dot',canDaily());
- let c='';const tx=[S.food<50?'🍽 голодный':'',S.clean<50?'🫧 грязнуля':''].filter(Boolean).join(' · ');if($('tb')._t!==tx){$('tb')._t=tx;$('tb').textContent=tx;$('tb').classList.toggle('show',!!tx)}if(false)c+='<span class="chip">🫧 грязнуля</span>';['inc','tap','both','soap'].forEach(k=>{if(on(k))c+=`<span class="chip">⚡ ${Math.ceil((S.bo[k]-now())/1000)} с</span>`});if($('chips')._h!==c){$('chips')._h=c;$('chips').innerHTML=c}}
+ if($('nav')._l!==loc){$('nav')._l=loc;$('nav').innerHTML=L.map(l=>`<button class="${l[0]===loc?'on':''}" onclick="loc='${l[0]}';paint()"><span>${l[1]}</span>${l[2]}</button>`).join('').replace(/[А-Яа-яЁё]+/g,w=>T(w))}hud()}
+function hud(){locPaint();$('c').textContent=f(S.c);$('ips').textContent=f(ips());$('tpw').textContent=f(tpw());$('gift').classList.toggle('dot',canDaily());{const k=Math.round(S.food/4)+'|'+Math.round(S.clean/4);if($('mini')._k!==k){$('mini')._k=k;$('mini').innerHTML=`<div class='mb'><span>🍽</span><i><b style='width:${S.food}%;background:${S.food<50?'#ff6b6b':'#6bd99f'}'></b></i></div><div class='mb'><span>🫧</span><i><b style='width:${S.clean}%;background:${S.clean<50?'#ff6b6b':'#6fd0ff'}'></b></i></div>`}}
+ let c='';const tx=[S.food<50?'🍽 голодный':'',S.clean<50?'🫧 грязнуля':''].filter(Boolean).join(' · ');if($('tb')._t!==tx){$('tb')._t=tx;$('tb').textContent=T(tx);$('tb').classList.toggle('show',!!tx)}if(false)c+='<span class="chip">🫧 грязнуля</span>';['inc','tap','both','soap'].forEach(k=>{if(on(k))c+=`<span class="chip">⚡ ${Math.ceil((S.bo[k]-now())/1000)} с</span>`});if($('chips')._h!==c){$('chips')._h=c;$('chips').innerHTML=c}}
 let last=S.t;
 function tick(){const t=now();let dt=(t-last)/1000;last=t;if(dt<=0)return;
  if(dt>3){const g=ips()*Math.min(dt,3600)*.5;S.c+=g;S.st.earn+=g;if(g>=1)toast('Пока тебя не было: 🪙 '+f(g));dt=Math.min(dt,300)}
@@ -234,6 +338,8 @@ function save(){S.t=now();try{localStorage.setItem('fluffy',JSON.stringify(S))}c
 setInterval(save,4000);
 
 try{window.Telegram&&Telegram.WebApp&&(Telegram.WebApp.ready(),Telegram.WebApp.expand())}catch(e){}
-$('snd').textContent=S.snd?'🔊':'🔇';paint();if(canDaily())setTimeout(openDaily,700);setTimeout(drop,8000);{const m=S.pp.m;if(m)$('pet').style.translate=m[0]+'px '+m[1]+'px'}syncLoad();setInterval(syncSave,20000);
+if(!S.lang){const u=TG()&&TG().initDataUnsafe.user,lc=(u&&u.language_code)||navigator.language||'ru';S.lang=/^(ru|uk|be)/.test(lc)?'ru':'en'}applyLang();if(canDaily())setTimeout(openDaily,700);setTimeout(drop,8000);{const m=S.pp.m;if(m)$('pet').style.translate=m[0]+'px '+m[1]+'px'}syncLoad();setInterval(syncSave,20000);
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));document.addEventListener('dblclick',e=>e.preventDefault());
+try{const w=window.Telegram&&Telegram.WebApp;if(w){w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor('#1c1538');w.setBackgroundColor&&w.setBackgroundColor('#150f2c')}}catch(e){}
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
 </script></body></html>
